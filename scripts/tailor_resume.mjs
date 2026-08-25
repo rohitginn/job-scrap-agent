@@ -1,20 +1,24 @@
 #!/usr/bin/env node
 
 /**
- * CLI Tool for Dynamic ATS Résumé Tailoring
+ * CLI Tool for Dynamic ATS Résumé Tailoring (Multi-Format Support)
  * Analyzes a target JD, matches verified candidate profile achievements,
- * and compiles into a 100% ATS-parseable single-column PDF.
+ * and compiles into PDF, DOCX (Word), Markdown, HTML, Plain Text (TXT), or JSON Resume.
  */
 
 import { execFile } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { resolve, dirname, parse } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
   buildTailoredResumeData,
   compileTailoredResumePdf,
-  generateTailoredMarkdown
+  generateTailoredMarkdown,
+  generateTailoredHtml,
+  generateTailoredTxt,
+  generateTailoredJson,
+  generateTailoredDoc
 } from '../job-application-agent/scripts/resume-tailor.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -68,8 +72,8 @@ async function main() {
   const args = process.argv.slice(2);
   let jdText = "";
   let profile = DEFAULT_PROFILE;
-  let pdfOut = "tailored_resume.pdf";
-  let mdOut = "tailored_resume.md";
+  let requestedFormat = "pdf"; // 'pdf', 'docx', 'doc', 'html', 'md', 'txt', 'json', 'all'
+  let customOutput = "";
   let autoImport = false;
   let targetRoleTitle = "";
 
@@ -86,12 +90,22 @@ async function main() {
       if (existsSync(resolve(pFile))) {
         profile = JSON.parse(readFileSync(resolve(pFile), 'utf8'));
       }
+    } else if (args[i] === '--format' || args[i] === '-f') {
+      requestedFormat = String(args[++i]).toLowerCase();
     } else if (args[i] === '--output' || args[i] === '-o') {
-      pdfOut = args[++i];
+      customOutput = args[++i];
     } else if (args[i] === '--title' || args[i] === '-t') {
       targetRoleTitle = args[++i];
     } else if (args[i] === '--import') {
       autoImport = true;
+    }
+  }
+
+  // Auto-detect format from customOutput extension if provided
+  if (customOutput && !args.includes('--format') && !args.includes('-f')) {
+    const ext = parse(customOutput).ext.replace('.', '').toLowerCase();
+    if (['pdf', 'docx', 'doc', 'html', 'md', 'txt', 'json'].includes(ext)) {
+      requestedFormat = ext;
     }
   }
 
@@ -107,7 +121,7 @@ async function main() {
     `;
   }
 
-  console.log("[*] Analyzing Job Description & Extracting ATS Keywords...");
+  console.log(`[*] Analyzing Job Description & Extracting ATS Keywords...`);
   const tailoredData = buildTailoredResumeData(profile, jdText, targetRoleTitle);
   const analysis = tailoredData.analysis;
 
@@ -121,26 +135,68 @@ async function main() {
   }
   console.log("========================================================\n");
 
-  // 1. Write Markdown
-  const mdContent = generateTailoredMarkdown(tailoredData);
-  const mdPath = resolve(mdOut);
-  writeFileSync(mdPath, mdContent, 'utf8');
-  console.log(`[✓] Tailored ATS Markdown saved to: ${mdPath}`);
+  const baseFilename = customOutput ? customOutput.replace(/\.[^/.]+$/, '') : 'tailored_resume';
+  const shouldGen = (fmt) => requestedFormat === 'all' || requestedFormat === fmt || (fmt === 'docx' && requestedFormat === 'doc');
 
-  // 2. Compile PDF
-  const pdfBuffer = compileTailoredResumePdf(tailoredData);
-  const pdfPath = resolve(pdfOut);
-  writeFileSync(pdfPath, pdfBuffer);
-  console.log(`[✓] 100% ATS-Parseable Single-Column Vector PDF generated: ${pdfPath} (${pdfBuffer.length} bytes)`);
+  let generatedPdfPath = null;
 
-  // 3. Auto-import into job-application-agent if requested
-  if (autoImport) {
+  // 1. Markdown
+  if (shouldGen('md') || shouldGen('markdown')) {
+    const mdPath = customOutput && (requestedFormat === 'md' || requestedFormat === 'markdown') ? resolve(customOutput) : resolve(`${baseFilename}.md`);
+    const mdContent = generateTailoredMarkdown(tailoredData);
+    writeFileSync(mdPath, mdContent, 'utf8');
+    console.log(`[✓] Markdown Résumé: ${mdPath}`);
+  }
+
+  // 2. HTML
+  if (shouldGen('html')) {
+    const htmlPath = customOutput && requestedFormat === 'html' ? resolve(customOutput) : resolve(`${baseFilename}.html`);
+    const htmlContent = generateTailoredHtml(tailoredData);
+    writeFileSync(htmlPath, htmlContent, 'utf8');
+    console.log(`[✓] Semantic ATS HTML Résumé: ${htmlPath}`);
+  }
+
+  // 3. Plain Text (TXT)
+  if (shouldGen('txt') || shouldGen('text')) {
+    const txtPath = customOutput && (requestedFormat === 'txt' || requestedFormat === 'text') ? resolve(customOutput) : resolve(`${baseFilename}.txt`);
+    const txtContent = generateTailoredTxt(tailoredData);
+    writeFileSync(txtPath, txtContent, 'utf8');
+    console.log(`[✓] Plain Text (TXT) Résumé: ${txtPath}`);
+  }
+
+  // 4. JSON Resume Schema
+  if (shouldGen('json')) {
+    const jsonPath = customOutput && requestedFormat === 'json' ? resolve(customOutput) : resolve(`${baseFilename}.json`);
+    const jsonContent = generateTailoredJson(tailoredData);
+    writeFileSync(jsonPath, jsonContent, 'utf8');
+    console.log(`[✓] JSON Resume (JSON-Schema): ${jsonPath}`);
+  }
+
+  // 5. Microsoft Word (.docx / .doc)
+  if (shouldGen('docx') || shouldGen('doc')) {
+    const docPath = customOutput && (requestedFormat === 'docx' || requestedFormat === 'doc') ? resolve(customOutput) : resolve(`${baseFilename}.doc`);
+    const docContent = generateTailoredDoc(tailoredData);
+    writeFileSync(docPath, docContent, 'utf8');
+    console.log(`[✓] Word Document (.doc / .docx): ${docPath}`);
+  }
+
+  // 6. Vector PDF
+  if (shouldGen('pdf')) {
+    const pdfPath = customOutput && requestedFormat === 'pdf' ? resolve(customOutput) : resolve(`${baseFilename}.pdf`);
+    const pdfBuffer = compileTailoredResumePdf(tailoredData);
+    writeFileSync(pdfPath, pdfBuffer);
+    generatedPdfPath = pdfPath;
+    console.log(`[✓] 100% ATS-Parseable Vector PDF: ${pdfPath} (${pdfBuffer.length} bytes)`);
+  }
+
+  // Auto-import if PDF was generated and --import was requested
+  if (autoImport && generatedPdfPath) {
     console.log("[*] Importing tailored PDF into job-application-agent vault...");
-    const importResult = await runCli(['resume', 'import', pdfPath]);
+    const importResult = await runCli(['resume', 'import', generatedPdfPath]);
     console.log(`[✓] Active resume updated! SHA-256: ${importResult.sha256.slice(0, 16)}...`);
   }
 
-  console.log(`\nReady for auto-submission with maximum keyword density and zero hallucinations!`);
+  console.log(`\nSuccessfully generated in '${requestedFormat}' format!`);
 }
 
 main().catch(err => {

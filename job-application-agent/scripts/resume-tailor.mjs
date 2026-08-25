@@ -380,3 +380,244 @@ export function generateTailoredMarkdown(tailoredData) {
 
   return md;
 }
+
+/**
+ * Generates ATS-optimized semantic HTML
+ */
+export function generateTailoredHtml(tailoredData) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${tailoredData.name} - ${tailoredData.title}</title>
+  <style>
+    @page { size: letter; margin: 0.5in; }
+    body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.35; color: #111; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h1 { font-size: 18pt; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+    .title { font-size: 11pt; font-weight: bold; color: #333; margin-bottom: 4px; }
+    .contacts { font-size: 9pt; color: #444; margin-bottom: 12px; }
+    h2 { font-size: 11pt; text-transform: uppercase; border-bottom: 1px solid #111; padding-bottom: 2px; margin: 12px 0 6px 0; letter-spacing: 0.5px; }
+    .role-header { display: flex; justify-content: space-between; font-weight: bold; margin-top: 6px; }
+    .role-title { font-weight: bold; }
+    .role-date { font-weight: normal; font-size: 9pt; color: #333; }
+    ul { margin: 4px 0 8px 18px; padding: 0; }
+    li { margin-bottom: 3px; font-size: 9.5pt; }
+    .skill-cat { margin-bottom: 3px; font-size: 9.5pt; }
+    .skill-name { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>${tailoredData.name}</h1>
+  <div class="title">${tailoredData.title}</div>
+  <div class="contacts">${tailoredData.contacts.join(' &nbsp;|&nbsp; ')}</div>
+
+  <h2>Professional Summary</h2>
+  <p style="margin: 4px 0 8px 0; font-size: 9.5pt;">${tailoredData.summary}</p>
+
+  <h2>Technical Skills</h2>
+  ${Object.entries(tailoredData.skills).filter(([_, list]) => list && list.length > 0).map(([cat, list]) => `
+    <div class="skill-cat"><span class="skill-name">${cat}:</span> ${list.join(', ')}</div>
+  `).join('')}
+
+  <h2>Work Experience</h2>
+  ${tailoredData.experience.map(job => `
+    <div class="role-header">
+      <span class="role-title">${job.role} — ${job.company}</span>
+      <span class="role-date">${[job.location, job.period].filter(Boolean).join(' | ')}</span>
+    </div>
+    <ul>
+      ${job.bullets.map(b => `<li>${b}</li>`).join('')}
+    </ul>
+  `).join('')}
+
+  ${tailoredData.projects && tailoredData.projects.length > 0 ? `
+    <h2>Key Technical Projects</h2>
+    ${tailoredData.projects.map(proj => `
+      <div class="role-header">
+        <span class="role-title">${proj.name}</span>
+        <span class="role-date">${proj.tech || ''}</span>
+      </div>
+      <ul>
+        ${proj.bullets.map(b => `<li>${b}</li>`).join('')}
+      </ul>
+    `).join('')}
+  ` : ''}
+
+  <h2>Education</h2>
+  <div class="role-header">
+    <span class="role-title">${tailoredData.education.degree} — ${tailoredData.education.college}</span>
+    <span class="role-date">${[tailoredData.education.period, tailoredData.education.cgpa].filter(Boolean).join(' | ')}</span>
+  </div>
+</body>
+</html>`;
+}
+
+/**
+ * Generates ATS-optimized Plain Text (TXT) for text area paste
+ */
+export function generateTailoredTxt(tailoredData) {
+  let txt = `${tailoredData.name.toUpperCase()}\n`;
+  txt += `${tailoredData.title}\n`;
+  txt += `${tailoredData.contacts.join(' | ')}\n\n`;
+  txt += `================================================================================\n`;
+  txt += `PROFESSIONAL SUMMARY\n`;
+  txt += `================================================================================\n`;
+  txt += `${tailoredData.summary}\n\n`;
+
+  txt += `================================================================================\n`;
+  txt += `TECHNICAL SKILLS\n`;
+  txt += `================================================================================\n`;
+  for (const [cat, list] of Object.entries(tailoredData.skills)) {
+    if (list && list.length > 0) {
+      txt += `${cat}: ${list.join(', ')}\n`;
+    }
+  }
+  txt += `\n`;
+
+  txt += `================================================================================\n`;
+  txt += `WORK EXPERIENCE\n`;
+  txt += `================================================================================\n`;
+  for (const job of tailoredData.experience) {
+    txt += `${job.role.toUpperCase()} — ${job.company}\n`;
+    txt += `${[job.location, job.period].filter(Boolean).join(' | ')}\n`;
+    for (const bullet of job.bullets) {
+      txt += `  * ${bullet}\n`;
+    }
+    txt += `\n`;
+  }
+
+  if (tailoredData.projects && tailoredData.projects.length > 0) {
+    txt += `================================================================================\n`;
+    txt += `KEY PROJECTS\n`;
+    txt += `================================================================================\n`;
+    for (const proj of tailoredData.projects) {
+      txt += `${proj.name} (${proj.tech})\n`;
+      for (const bullet of proj.bullets) {
+        txt += `  * ${bullet}\n`;
+      }
+      txt += `\n`;
+    }
+  }
+
+  txt += `================================================================================\n`;
+  txt += `EDUCATION\n`;
+  txt += `================================================================================\n`;
+  txt += `${tailoredData.education.degree} — ${tailoredData.education.college} (${tailoredData.education.period})\n`;
+  if (tailoredData.education.cgpa) txt += `${tailoredData.education.cgpa}\n`;
+
+  return txt;
+}
+
+/**
+ * Generates JSON-Resume standard format
+ */
+export function generateTailoredJson(tailoredData) {
+  return JSON.stringify({
+    "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+    "basics": {
+      "name": tailoredData.name,
+      "label": tailoredData.title,
+      "summary": tailoredData.summary,
+      "location": { "city": tailoredData.contacts[0] || "Bengaluru, India" }
+    },
+    "skills": Object.entries(tailoredData.skills).map(([name, keywords]) => ({
+      name,
+      keywords: Array.isArray(keywords) ? keywords : []
+    })),
+    "work": tailoredData.experience.map(job => ({
+      name: job.company,
+      position: job.role,
+      startDate: job.period?.split('–')[0]?.trim() || '',
+      endDate: job.period?.split('–')[1]?.trim() || 'Present',
+      highlights: job.bullets
+    })),
+    "projects": (tailoredData.projects || []).map(p => ({
+      name: p.name,
+      description: p.tech,
+      highlights: p.bullets
+    })),
+    "education": [{
+      institution: tailoredData.education.college,
+      area: tailoredData.education.degree,
+      score: tailoredData.education.cgpa
+    }],
+    "meta": {
+      "atsMatchScore": tailoredData.analysis?.matchScore ?? 100,
+      "generatedAt": new Date().toISOString()
+    }
+  }, null, 2);
+}
+
+/**
+ * Generates Microsoft Word (.doc / .docx compatible) XML/HTML document
+ */
+export function generateTailoredDoc(tailoredData) {
+  return `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+  <meta charset='utf-8'>
+  <title>${tailoredData.name} - Resume</title>
+  <!--[if gte mso 9]>
+  <xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+  </xml>
+  <![endif]-->
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.35; color: #000; }
+    h1 { font-size: 18pt; margin: 0 0 4pt 0; text-transform: uppercase; }
+    h2 { font-size: 11pt; text-transform: uppercase; border-bottom: 1pt solid #000; padding-bottom: 2pt; margin: 10pt 0 4pt 0; }
+    p { margin: 3pt 0; font-size: 9.5pt; }
+    ul { margin: 2pt 0 6pt 16pt; }
+    li { font-size: 9.5pt; margin-bottom: 2pt; }
+    .header-table { width: 100%; border-collapse: collapse; }
+  </style>
+</head>
+<body>
+  <h1>${tailoredData.name}</h1>
+  <p><b>${tailoredData.title}</b> | ${tailoredData.contacts.join(' | ')}</p>
+
+  <h2>PROFESSIONAL SUMMARY</h2>
+  <p>${tailoredData.summary}</p>
+
+  <h2>TECHNICAL SKILLS</h2>
+  ${Object.entries(tailoredData.skills).filter(([_, l]) => l && l.length > 0).map(([cat, list]) => `
+    <p><b>${cat}:</b> ${list.join(', ')}</p>
+  `).join('')}
+
+  <h2>WORK EXPERIENCE</h2>
+  ${tailoredData.experience.map(job => `
+    <table class="header-table">
+      <tr>
+        <td align="left"><b>${job.role} — ${job.company}</b></td>
+        <td align="right"><i>${[job.location, job.period].filter(Boolean).join(' | ')}</i></td>
+      </tr>
+    </table>
+    <ul>
+      ${job.bullets.map(b => `<li>${b}</li>`).join('')}
+    </ul>
+  `).join('')}
+
+  ${tailoredData.projects && tailoredData.projects.length > 0 ? `
+    <h2>KEY PROJECTS</h2>
+    ${tailoredData.projects.map(proj => `
+      <p><b>${proj.name}</b> (${proj.tech})</p>
+      <ul>
+        ${proj.bullets.map(b => `<li>${b}</li>`).join('')}
+      </ul>
+    `).join('')}
+  ` : ''}
+
+  <h2>EDUCATION</h2>
+  <table class="header-table">
+    <tr>
+      <td align="left"><b>${tailoredData.education.degree}</b> — ${tailoredData.education.college}</td>
+      <td align="right"><i>${[tailoredData.education.period, tailoredData.education.cgpa].filter(Boolean).join(' | ')}</i></td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+

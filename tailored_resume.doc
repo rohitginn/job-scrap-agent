@@ -1,0 +1,83 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+  <meta charset='utf-8'>
+  <title>Candidate Name - Resume</title>
+  <!--[if gte mso 9]>
+  <xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+  </xml>
+  <![endif]-->
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.35; color: #000; }
+    h1 { font-size: 18pt; margin: 0 0 4pt 0; text-transform: uppercase; }
+    h2 { font-size: 11pt; text-transform: uppercase; border-bottom: 1pt solid #000; padding-bottom: 2pt; margin: 10pt 0 4pt 0; }
+    p { margin: 3pt 0; font-size: 9.5pt; }
+    ul { margin: 2pt 0 6pt 16pt; }
+    li { font-size: 9.5pt; margin-bottom: 2pt; }
+    .header-table { width: 100%; border-collapse: collapse; }
+  </style>
+</head>
+<body>
+  <h1>Candidate Name</h1>
+  <p><b>Senior Full Stack Engineer</b> | Bengaluru, Karnataka, India | +91 98765 43210 | candidate@example.com | LinkedIn: linkedin.com/in/example | GitHub: github.com/example | Portfolio: example.com</p>
+
+  <h2>PROFESSIONAL SUMMARY</h2>
+  <p>Results-driven Senior Full Stack Engineer with 6+ years of experience building scalable, high-performance distributed systems. Proven track record of architecting robust end-to-end solutions, optimizing backend throughput, and delivering seamless user experiences specializing in Next.js, Kubernetes, TypeScript, React, Node.js.</p>
+
+  <h2>TECHNICAL SKILLS</h2>
+  
+    <p><b>Languages & Frameworks:</b> TypeScript, Python, React, Node.js, Next.js</p>
+  
+    <p><b>Databases & Storage:</b> PostgreSQL, Redis</p>
+  
+    <p><b>Cloud & DevOps:</b> AWS, Docker, Kubernetes, CI/CD</p>
+  
+    <p><b>Architecture & AI:</b> Microservices, RESTful APIs, System Design, AI Agents, MCP</p>
+  
+
+  <h2>WORK EXPERIENCE</h2>
+  
+    <table class="header-table">
+      <tr>
+        <td align="left"><b>Senior Full Stack Engineer — Leading Tech Product Startup</b></td>
+        <td align="right"><i>Bengaluru, Karnataka, India | 2021 – Present</i></td>
+      </tr>
+    </table>
+    <ul>
+      <li>Architected and deployed high-throughput Next.js microservices, scaling platform traffic by 3.5x while maintaining 99.99% uptime.</li><li>Spearheaded the frontend modernization using Kubernetes and TypeScript, improving Core Web Vitals and cutting page load times by 42%.</li><li>Engineered optimized database indexing and query caching with React and Redis, reducing p99 API response latencies from 320ms to 45ms.</li><li>Implemented automated CI/CD deployment pipelines on Node.js and Docker, enabling daily zero-downtime releases and boosting engineering velocity by 30%.</li>
+    </ul>
+  
+    <table class="header-table">
+      <tr>
+        <td align="left"><b>Software Development Engineer — Technology Solutions Enterprise</b></td>
+        <td align="right"><i>Bengaluru, India | 2018 – 2021</i></td>
+      </tr>
+    </table>
+    <ul>
+      <li>Engineered secure RESTful API integrations and payment gateway webhooks handling over 500k daily transactions.</li><li>Collaborated across product, QA, and DevOps teams to deliver mission-critical customer-facing features within bi-weekly sprints.</li><li>Refactored legacy monolith subsystems into modular microservices, achieving a 25% reduction in cloud infrastructure costs.</li>
+    </ul>
+  
+
+  
+    <h2>KEY PROJECTS</h2>
+    
+      <p><b>Autonomous Agent Orchestrator</b> (TypeScript, MCP, Node.js, AI Agents)</p>
+      <ul>
+        <li>Built a high-autonomy task execution agent implementing Model Context Protocol (MCP) with deterministic verification gates.</li>
+      </ul>
+    
+  
+
+  <h2>EDUCATION</h2>
+  <table class="header-table">
+    <tr>
+      <td align="left"><b>Bachelor of Technology (B.Tech) in Computer Science</b> — Tier-1 Engineering Institute</td>
+      <td align="right"><i>2015 – 2019 | CGPA: 8.7 / 10</i></td>
+    </tr>
+  </table>
+</body>
+</html>

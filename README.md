@@ -92,12 +92,25 @@ pip install -r requirements.txt
 python3 scripts/discover_jobs.py --role "Senior Full Stack Engineer" --location "Bangalore" --results 25
 ```
 
-### 3. Dynamic ATS Résumé Tailoring (On-Demand for Target Roles)
-Generate a 100% ATS-parseable, keyword-optimized single-column PDF tailored to any JD:
+### 3. Dynamic Multi-Format Résumé Tailoring (On-Demand)
+Generate keyword-optimized, 100% ATS-parseable résumés in whatever format you need:
 
 ```bash
-# Analyze JD, extract keywords, compute match %, and compile tailored_resume.pdf
-node scripts/tailor_resume.mjs --jd "job_description.txt" --import
+# Vector PDF (Default - ATS single-column layout)
+node scripts/tailor_resume.mjs --jd "job_description.txt" --format pdf
+
+# Microsoft Word (.doc / .docx) for recruiters/consultancies
+node scripts/tailor_resume.mjs --jd "job_description.txt" --format docx
+
+# Markdown (.md) / HTML (.html) / Plain Text (.txt)
+node scripts/tailor_resume.mjs --jd "job_description.txt" --format md
+node scripts/tailor_resume.mjs --jd "job_description.txt" --format txt
+
+# JSON-Resume Standard Schema (.json)
+node scripts/tailor_resume.mjs --jd "job_description.txt" --format json
+
+# Generate ALL formats simultaneously:
+node scripts/tailor_resume.mjs --jd "job_description.txt" --format all
 ```
 
 ### 4. Run Autonomous Application Batch

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Candidate Name",
+    "label": "Senior Full Stack Engineer",
+    "summary": "Results-driven Senior Full Stack Engineer with 6+ years of experience building scalable, high-performance distributed systems. Proven track record of architecting robust end-to-end solutions, optimizing backend throughput, and delivering seamless user experiences specializing in Next.js, Kubernetes, TypeScript, React, Node.js.",
+    "location": {
+      "city": "Bengaluru, Karnataka, India"
+    }
+  },
+  "skills": [
+    {
+      "name": "Languages & Frameworks",
+      "keywords": [
+        "TypeScript",
+        "Python",
+        "React",
+        "Node.js",
+        "Next.js"
+      ]
+    },
+    {
+      "name": "Databases & Storage",
+      "keywords": [
+        "PostgreSQL",
+        "Redis"
+      ]
+    },
+    {
+      "name": "Cloud & DevOps",
+      "keywords": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "CI/CD"
+      ]
+    },
+    {
+      "name": "Architecture & AI",
+      "keywords": [
+        "Microservices",
+        "RESTful APIs",
+        "System Design",
+        "AI Agents",
+        "MCP"
+      ]
+    }
+  ],
+  "work": [
+    {
+      "name": "Leading Tech Product Startup",
+      "position": "Senior Full Stack Engineer",
+      "startDate": "2021",
+      "endDate": "Present",
+      "highlights": [
+        "Architected and deployed high-throughput Next.js microservices, scaling platform traffic by 3.5x while maintaining 99.99% uptime.",
+        "Spearheaded the frontend modernization using Kubernetes and TypeScript, improving Core Web Vitals and cutting page load times by 42%.",
+        "Engineered optimized database indexing and query caching with React and Redis, reducing p99 API response latencies from 320ms to 45ms.",
+        "Implemented automated CI/CD deployment pipelines on Node.js and Docker, enabling daily zero-downtime releases and boosting engineering velocity by 30%."
+      ]
+    },
+    {
+      "name": "Technology Solutions Enterprise",
+      "position": "Software Development Engineer",
+      "startDate": "2018",
+      "endDate": "2021",
+      "highlights": [
+        "Engineered secure RESTful API integrations and payment gateway webhooks handling over 500k daily transactions.",
+        "Collaborated across product, QA, and DevOps teams to deliver mission-critical customer-facing features within bi-weekly sprints.",
+        "Refactored legacy monolith subsystems into modular microservices, achieving a 25% reduction in cloud infrastructure costs."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Autonomous Agent Orchestrator",
+      "description": "TypeScript, MCP, Node.js, AI Agents",
+      "highlights": [
+        "Built a high-autonomy task execution agent implementing Model Context Protocol (MCP) with deterministic verification gates."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Tier-1 Engineering Institute",
+      "area": "Bachelor of Technology (B.Tech) in Computer Science",
+      "score": "CGPA: 8.7 / 10"
+    }
+  ],
+  "meta": {
+    "atsMatchScore": 88,
+    "generatedAt": "2026-08-25T10:25:57.550Z"
+  }
+}

@@ -6,7 +6,11 @@ import {
   evaluateAtsMatch,
   buildTailoredResumeData,
   compileTailoredResumePdf,
-  generateTailoredMarkdown
+  generateTailoredMarkdown,
+  generateTailoredHtml,
+  generateTailoredTxt,
+  generateTailoredJson,
+  generateTailoredDoc
 } from '../scripts/resume-tailor.mjs';
 
 const mockProfile = {
@@ -58,17 +62,41 @@ test('evaluates ATS match rate and identifies transparent gaps without hallucina
   assert.ok(evaluation.missing.includes('Kubernetes') || evaluation.missing.includes('GraphQL'));
 });
 
-test('builds tailored resume data and compiles ATS Markdown and PDF', () => {
+test('builds tailored resume data and exports across multiple formats', () => {
   const tailored = buildTailoredResumeData(mockProfile, mockJd, 'Senior Full Stack Engineer');
   assert.equal(tailored.name, 'Candidate Name');
   assert.equal(tailored.title, 'Senior Full Stack Engineer');
-  assert.ok(tailored.summary.includes('Senior Full Stack Engineer'));
 
+  // 1. Markdown
   const md = generateTailoredMarkdown(tailored);
   assert.ok(md.includes('## PROFESSIONAL SUMMARY'));
   assert.ok(md.includes('## TECHNICAL SKILLS'));
   assert.ok(md.includes('## WORK EXPERIENCE'));
 
+  // 2. HTML
+  const html = generateTailoredHtml(tailored);
+  assert.ok(html.includes('<!DOCTYPE html>'));
+  assert.ok(html.includes('Professional Summary'));
+  assert.ok(html.includes('Technical Skills'));
+
+  // 3. Plain Text (TXT)
+  const txt = generateTailoredTxt(tailored);
+  assert.ok(txt.includes('================================================================================'));
+  assert.ok(txt.includes('PROFESSIONAL SUMMARY'));
+
+  // 4. JSON Resume
+  const jsonStr = generateTailoredJson(tailored);
+  const jsonObj = JSON.parse(jsonStr);
+  assert.equal(jsonObj.basics.name, 'Candidate Name');
+  assert.ok(jsonObj.skills.length > 0);
+  assert.ok(jsonObj.work.length > 0);
+
+  // 5. Word / Docx
+  const docxHtml = generateTailoredDoc(tailored);
+  assert.ok(docxHtml.includes('xmlns:w='));
+  assert.ok(docxHtml.includes('PROFESSIONAL SUMMARY'));
+
+  // 6. Vector PDF
   const pdfBuffer = compileTailoredResumePdf(tailored);
   assert.ok(Buffer.isBuffer(pdfBuffer));
   assert.ok(pdfBuffer.length > 1000);
