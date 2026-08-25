@@ -1,12 +1,65 @@
 # 💼 High-Autonomy Job Application Agent (India & Global Tech)
 
-A privacy-first, evidence-based Agent Skill and deterministic CLI customized for the **Indian & Global Tech Job Market** (Bengaluru, Hyderabad, Pune, Gurugram, and Global Remote).
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-111827)](job-application-agent/SKILL.md)
+[![MIT License](https://img.shields.io/badge/license-MIT-2563EB.svg)](LICENSE)
+
+A privacy-first, evidence-based **Agent Skill** and deterministic CLI customized for the **Indian & Global Tech Job Market** (Bengaluru, Hyderabad, Pune, Gurugram, and Global Remote).
 
 Engineered for **maximum autonomy and zero repeated interruptions** once initial onboarding is complete.
 
 ---
 
-## ⚡ Key Highlights
+## 🤖 How AI Coding Agents Use This Skill
+
+This repository is built according to the **[Agent Skills Specification](https://agentskills.io/specification)** (`job-application-agent/SKILL.md`). Any browser-capable AI coding assistant can install and run this skill.
+
+### 1. Compatible Coding Agents
+* **Google Antigravity / Gemini**
+* **Claude Code / Claude Desktop**
+* **Cursor / Composer**
+* **GitHub Copilot CLI**
+* **OpenAI Codex**
+* **Cline / Roo Code / OpenHands**
+
+---
+
+### 2. Installing the Skill into Your Agent
+
+Run the bundled installer to register the skill across all agent environments on your machine:
+
+```bash
+# Installs to ~/.agents/skills/job-application-agent 
+# and automatically mirrors to .claude/skills, .cursor/skills, .gemini/skills, .copilot/skills
+node bin/job-application-agent.mjs install
+```
+
+---
+
+### 3. Prompting Your Agent in Natural Language
+
+Once installed, you can talk to your AI agent naturally in chat or CLI without running manual scripts. The agent reads `SKILL.md` and uses the deterministic CLI engine under the hood:
+
+```text
+💬 "Use job-application-agent to onboard my resume and profile."
+
+💬 "Search for senior backend and full stack roles in Bangalore and remote India."
+
+💬 "Apply to this job posting: https://job-boards.greenhouse.io/company/jobs/12345"
+
+💬 "Run an autonomous batch of 10 applications from discovered_jobs.json"
+
+💬 "Show my attention queue and let me know if any OTPs/CAPTCHAs need manual action."
+
+💬 "Record outcome: Razorpay — Senior Product Engineer — interview"
+
+💬 "Review my application conversion rates and targeting feedback."
+```
+
+You can also trigger it via skill identifiers: `$job-application-agent` or `/job-application-agent`.
+
+---
+
+## ⚡ Key Architecture Highlights
 
 * **Zero-Friction Autonomy**: Exhaustive one-time onboarding collects all education, Indian employment details (Notice period, CTC in LPA), and compliance answers once.
 * **Auto-Answer Resolver (`answer-resolver.mjs`)**: Automatically answers ~95% of screening prompts and form questions (Notice period, CTC, WFO/Hybrid relocation, degree/CGPA) without prompting the candidate.
@@ -48,7 +101,7 @@ node scripts/run_batch.mjs discovered_jobs.json 10
 
 ---
 
-## 🧭 Core Workflow & Commands
+## 🧭 Core CLI Commands
 
 | Stage | Command | Action |
 |---|---|---|
