@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+venv/
+.env
+discovered_jobs.json
+*.log
+resume.pdf
+profile.json
+.lock
+*.tmp

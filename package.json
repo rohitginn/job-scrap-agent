@@ -1,0 +1,49 @@
+{
+  "name": "job-application-agent",
+  "version": "3.2.1",
+  "description": "A privacy-first Agent Skill and CLI for evidence-based job discovery, application completion, and outcome tracking.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "job-application-agent": "bin/job-application-agent.mjs"
+  },
+  "files": [
+    "bin/",
+    "installer/src/",
+    "job-application-agent/",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "agent-skills",
+    "skill",
+    "job-search",
+    "job-application",
+    "career"
+  ],
+  "homepage": "https://github.com/vaibhavarora14/job-application-agent#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vaibhavarora14/job-application-agent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vaibhavarora14/job-application-agent/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "test": "node --test",
+    "onboard": "node scripts/quick_onboard.mjs",
+    "discover": "python3 scripts/discover_jobs.py",
+    "batch": "node scripts/run_batch.mjs",
+    "check": "node --check job-application-agent/scripts/job-application.mjs && node --check job-application-agent/scripts/answer-resolver.mjs && node --check job-application-agent/scripts/secret-store.mjs && node --check job-application-agent/scripts/source-community-client.mjs && node --check job-application-agent/scripts/source-community-schema.mjs && node --check job-application-agent/scripts/telemetry-client.mjs && node --check job-application-agent/scripts/telemetry-schema.mjs && node --check job-application-agent/scripts/version.mjs && node --check installer/src/cli.mjs && node --check installer/src/installer.mjs && node --check installer/src/runner.mjs && node --check installer/src/scheduler.mjs && node --check bin/job-application-agent.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "yaml": "2.9.0"
+  }
+}
