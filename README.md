@@ -61,6 +61,7 @@ You can also trigger it via skill identifiers: `$job-application-agent` or `/job
 
 ## ⚡ Key Architecture Highlights
 
+* **Dynamic ATS Résumé Tailoring (`scripts/tailor_resume.mjs`)**: Extracts keywords from any target JD, matches verified candidate achievements, formats into a strict single-column ATS layout, and compiles directly into a clean vector PDF without hallucinations.
 * **Zero-Friction Autonomy**: Exhaustive one-time onboarding collects all education, Indian employment details (Notice period, CTC in LPA), and compliance answers once.
 * **Auto-Answer Resolver (`answer-resolver.mjs`)**: Automatically answers ~95% of screening prompts and form questions (Notice period, CTC, WFO/Hybrid relocation, degree/CGPA) without prompting the candidate.
 * **Integrated Multi-Board Discovery (JobSpy)**: Scrapes **Naukri.com, LinkedIn India, and Indeed India** in parallel.
@@ -71,13 +72,12 @@ You can also trigger it via skill identifiers: `$job-application-agent` or `/job
 
 ---
 
-## 🚀 Quick Start in 3 Steps
+## 🚀 Quick Start in 4 Steps
 
 ### 1. One-Time Onboarding (Store in OS Keychain)
 Run the guided onboarding script to store your profile and import your canonical résumé:
 
 ```bash
-# 1. Edit or review the profile template
 node scripts/quick_onboard.mjs [path/to/my-profile.json] [path/to/my-resume.pdf]
 ```
 
@@ -92,7 +92,15 @@ pip install -r requirements.txt
 python3 scripts/discover_jobs.py --role "Senior Full Stack Engineer" --location "Bangalore" --results 25
 ```
 
-### 3. Run Autonomous Application Batch
+### 3. Dynamic ATS Résumé Tailoring (On-Demand for Target Roles)
+Generate a 100% ATS-parseable, keyword-optimized single-column PDF tailored to any JD:
+
+```bash
+# Analyze JD, extract keywords, compute match %, and compile tailored_resume.pdf
+node scripts/tailor_resume.mjs --jd "job_description.txt" --import
+```
+
+### 4. Run Autonomous Application Batch
 Qualify and apply with zero interruptions:
 
 ```bash
@@ -107,6 +115,7 @@ node scripts/run_batch.mjs discovered_jobs.json 10
 |---|---|---|
 | **Onboarding** | `npm run onboard` | Store exhaustive candidate profile in OS Keychain |
 | **Discovery** | `npm run discover` | Scrape Naukri, LinkedIn, Indeed for live openings |
+| **ATS Tailoring** | `npm run tailor` | Generate keyword-aligned ATS single-column PDF & Gap Report |
 | **Assessment** | `node job-application-agent/scripts/job-application.mjs score --stdin` | Run deterministic qualification gates ($\ge 80$ auto-eligible) |
 | **Auto-Answer** | `node job-application-agent/scripts/job-application.mjs answer --stdin` | Auto-resolve ATS form questions from profile |
 | **Autonomy** | `node job-application-agent/scripts/job-application.mjs autonomy status` | Inspect / grant standing routine autonomy |

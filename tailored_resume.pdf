@@ -1,0 +1,201 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4406 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 36.00 760.00 Tm
+(CANDIDATE NAME) Tj
+/F2 11 Tf
+1 0 0 1 36.00 739.00 Tm
+(Senior Full Stack Engineer) Tj
+/F1 9 Tf
+1 0 0 1 36.00 724.00 Tm
+(Bengaluru, Karnataka, India | +91 98765 43210 | candidate@example.com | LinkedIn: linkedin.com/in/example | GitHub:) Tj
+/F1 9 Tf
+1 0 0 1 36.00 712.00 Tm
+(github.com/example | Portfolio: example.com) Tj
+/F2 11 Tf
+1 0 0 1 36.00 690.00 Tm
+(PROFESSIONAL SUMMARY) Tj
+ET
+0.75 w
+0 0 0 RG
+36.00 688.00 m 576.00 688.00 l S
+BT
+/F1 9.2 Tf
+1 0 0 1 36.00 674.00 Tm
+(Results-driven Senior Full Stack Engineer with 6+ years of experience building scalable, high-performance distributed systems.) Tj
+/F1 9.2 Tf
+1 0 0 1 36.00 662.30 Tm
+(Proven track record of architecting robust end-to-end solutions, optimizing backend throughput, and delivering seamless user) Tj
+/F1 9.2 Tf
+1 0 0 1 36.00 650.60 Tm
+(experiences specializing in Next.js, Kubernetes, TypeScript, React, Node.js.) Tj
+/F2 11 Tf
+1 0 0 1 36.00 630.90 Tm
+(TECHNICAL SKILLS) Tj
+ET
+0.75 w
+0 0 0 RG
+36.00 628.90 m 576.00 628.90 l S
+BT
+/F2 9.5 Tf
+1 0 0 1 36.00 614.90 Tm
+(Languages & Frameworks: ) Tj
+/F1 9.5 Tf
+1 0 0 1 159.02 614.90 Tm
+(TypeScript, Python, React, Node.js, Next.js) Tj
+/F2 9.5 Tf
+1 0 0 1 36.00 602.90 Tm
+(Databases & Storage: ) Tj
+/F1 9.5 Tf
+1 0 0 1 135.79 602.90 Tm
+(PostgreSQL, Redis) Tj
+/F2 9.5 Tf
+1 0 0 1 36.00 590.90 Tm
+(Cloud & DevOps: ) Tj
+/F1 9.5 Tf
+1 0 0 1 115.71 590.90 Tm
+(AWS, Docker, Kubernetes, CI/CD) Tj
+/F2 9.5 Tf
+1 0 0 1 36.00 578.90 Tm
+(Architecture & AI: ) Tj
+/F1 9.5 Tf
+1 0 0 1 118.36 578.90 Tm
+(Microservices, RESTful APIs, System Design, AI Agents, MCP) Tj
+/F2 11 Tf
+1 0 0 1 36.00 560.90 Tm
+(WORK EXPERIENCE) Tj
+ET
+0.75 w
+0 0 0 RG
+36.00 558.90 m 576.00 558.90 l S
+BT
+/F2 10 Tf
+1 0 0 1 36.00 544.90 Tm
+(Senior Full Stack Engineer - Leading Tech Product Startup) Tj
+/F1 10 Tf
+1 0 0 1 370.50 544.90 Tm
+(Bengaluru, Karnataka, India  |  2021  Present) Tj
+/F1 9.2 Tf
+1 0 0 1 38.00 531.90 Tm
+(") Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 531.90 Tm
+(Architected and deployed high-throughput Next.js microservices, scaling platform traffic by 3.5x while maintaining 99.99% uptime.) Tj
+/F1 9.2 Tf
+1 0 0 1 38.00 520.20 Tm
+(") Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 520.20 Tm
+(Spearheaded the frontend modernization using Kubernetes and TypeScript, improving Core Web Vitals and cutting page load) Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 508.50 Tm
+(times by 42%.) Tj
+/F1 9.2 Tf
+1 0 0 1 38.00 496.80 Tm
+(") Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 496.80 Tm
+(Engineered optimized database indexing and query caching with React and Redis, reducing p99 API response latencies from) Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 485.10 Tm
+(320ms to 45ms.) Tj
+/F1 9.2 Tf
+1 0 0 1 38.00 473.40 Tm
+(") Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 473.40 Tm
+(Implemented automated CI/CD deployment pipelines on Node.js and Docker, enabling daily zero-downtime releases and) Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 461.70 Tm
+(boosting engineering velocity by 30%.) Tj
+/F2 10 Tf
+1 0 0 1 36.00 450.00 Tm
+(Software Development Engineer - Technology Solutions Enterprise) Tj
+/F1 10 Tf
+1 0 0 1 433.86 450.00 Tm
+(Bengaluru, India  |  2018  2021) Tj
+/F1 9.2 Tf
+1 0 0 1 38.00 437.00 Tm
+(") Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 437.00 Tm
+(Engineered secure RESTful API integrations and payment gateway webhooks handling over 500k daily transactions.) Tj
+/F1 9.2 Tf
+1 0 0 1 38.00 425.30 Tm
+(") Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 425.30 Tm
+(Collaborated across product, QA, and DevOps teams to deliver mission-critical customer-facing features within bi-weekly sprints.) Tj
+/F1 9.2 Tf
+1 0 0 1 38.00 413.60 Tm
+(") Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 413.60 Tm
+(Refactored legacy monolith subsystems into modular microservices, achieving a 25% reduction in cloud infrastructure costs.) Tj
+/F2 11 Tf
+1 0 0 1 36.00 395.90 Tm
+(KEY TECHNICAL PROJECTS) Tj
+ET
+0.75 w
+0 0 0 RG
+36.00 393.90 m 576.00 393.90 l S
+BT
+/F2 10 Tf
+1 0 0 1 36.00 379.90 Tm
+(Autonomous Agent Orchestrator - TypeScript, MCP, Node.js, AI Agents) Tj
+/F1 9.2 Tf
+1 0 0 1 38.00 366.90 Tm
+(") Tj
+/F1 9.2 Tf
+1 0 0 1 48.00 366.90 Tm
+(Built a high-autonomy task execution agent implementing Model Context Protocol \(MCP\) with deterministic verification gates.) Tj
+/F2 11 Tf
+1 0 0 1 36.00 349.20 Tm
+(EDUCATION) Tj
+ET
+0.75 w
+0 0 0 RG
+36.00 347.20 m 576.00 347.20 l S
+BT
+/F2 10 Tf
+1 0 0 1 36.00 333.20 Tm
+(Bachelor of Technology \(B.Tech\) in Computer Science - Tier-1 Engineering Institute) Tj
+/F1 10 Tf
+1 0 0 1 439.42 333.20 Tm
+(2015  2019  |  CGPA: 8.7 / 10) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4913
+%%EOF

@@ -13,6 +13,7 @@ import { normalizeCommunityJob, normalizeCommunitySource } from './source-commun
 import { TelemetryClient } from './telemetry-client.mjs';
 import { jobIdentity } from './telemetry-schema.mjs';
 import { resolveQuestion } from './answer-resolver.mjs';
+import { buildTailoredResumeData, compileTailoredResumePdf } from './resume-tailor.mjs';
 
 const SOURCES = new Set(['linkedin', 'greenhouse', 'lever', 'ashby', 'workable', 'comeet', 'workday', 'rippling', 'smartrecruiters', 'google-form', 'naukri', 'instahyre', 'cutshort', 'hirist', 'wellfound', 'darwinbox', 'keka', 'company', 'email', 'other']);
 const DISCOVERY_SOURCES = new Set(['direct-company', 'linkedin', 'x', 'yc', 'hacker-news', 'job-board', 'email', 'user-supplied', 'web-search', 'naukri', 'instahyre', 'cutshort', 'other']);
@@ -1334,6 +1335,22 @@ async function executeCommand([area, action, value], telemetry, session, communi
     result = { [value]: storedProfile()[value] ?? null };
   } else if (area === 'resume' && action === 'import' && value) result = await importResume(value);
   else if (area === 'resume' && action === 'path' && value == null) result = await canonicalResumePath();
+  else if (area === 'resume' && action === 'tailor' && value === '--stdin') {
+    const input = await jsonStdin();
+    const profile = input.profile ?? storedProfile();
+    const tailored = buildTailoredResumeData(profile, input.jdText ?? input.description ?? '', input.title ?? '');
+    const pdfBuffer = compileTailoredResumePdf(tailored);
+    const dir = await ensureStateDir();
+    const target = join(dir, 'tailored-resume.pdf');
+    await writeFile(target, pdfBuffer, { mode: 0o600 });
+    result = {
+      path: target,
+      matchScore: tailored.analysis.matchScore,
+      matched: tailored.analysis.matched,
+      missing: tailored.analysis.missing,
+      bytes: pdfBuffer.length
+    };
+  }
   else if (area === 'score' && action === '--stdin') {
     const job = await jsonStdin();
     result = scoreJob(job, job.target ?? storedProfile());

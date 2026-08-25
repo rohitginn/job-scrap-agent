@@ -37,8 +37,9 @@
     "test": "node --test",
     "onboard": "node scripts/quick_onboard.mjs",
     "discover": "python3 scripts/discover_jobs.py",
+    "tailor": "node scripts/tailor_resume.mjs",
     "batch": "node scripts/run_batch.mjs",
-    "check": "node --check job-application-agent/scripts/job-application.mjs && node --check job-application-agent/scripts/answer-resolver.mjs && node --check job-application-agent/scripts/secret-store.mjs && node --check job-application-agent/scripts/source-community-client.mjs && node --check job-application-agent/scripts/source-community-schema.mjs && node --check job-application-agent/scripts/telemetry-client.mjs && node --check job-application-agent/scripts/telemetry-schema.mjs && node --check job-application-agent/scripts/version.mjs && node --check installer/src/cli.mjs && node --check installer/src/installer.mjs && node --check installer/src/runner.mjs && node --check installer/src/scheduler.mjs && node --check bin/job-application-agent.mjs"
+    "check": "node --check job-application-agent/scripts/job-application.mjs && node --check job-application-agent/scripts/answer-resolver.mjs && node --check job-application-agent/scripts/pdf-compiler.mjs && node --check job-application-agent/scripts/resume-tailor.mjs && node --check job-application-agent/scripts/secret-store.mjs && node --check job-application-agent/scripts/source-community-client.mjs && node --check job-application-agent/scripts/source-community-schema.mjs && node --check job-application-agent/scripts/telemetry-client.mjs && node --check job-application-agent/scripts/telemetry-schema.mjs && node --check job-application-agent/scripts/version.mjs && node --check installer/src/cli.mjs && node --check installer/src/installer.mjs && node --check installer/src/runner.mjs && node --check installer/src/scheduler.mjs && node --check bin/job-application-agent.mjs"
   },
   "engines": {
     "node": ">=20"
